@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>امتحان الإنجليزية - عمر السبكي</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;700&family=Cairo:wght@300;400;500;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5e6d3 0%, #e8d5c4 100%);
+            font-family: 'Cairo', sans-serif;
+            padding: 20px;
+            min-height: 100vh;
+            color: #5d4037;
+            transition: all 0.3s ease;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .page {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            padding: 30px;
+            position: relative;
+            border: 2px solid #d7ccc8;
+            margin-bottom: 20px;
+        }
+        
+        .watermark {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            font-size: 14px;
+            background: #ffecb3;
+            padding: 6px 12px;
+            border-radius: 50px;
+            border: 2px solid #ffd54f;
+            font-weight: bold;
+            color: #5d4037;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #ffd54f;
+            background: linear-gradient(135deg, #fff8e1, #ffecb3);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 10px;
+        }
+        
+        .title-arabic {
+            font-family: 'El Messiri', sans-serif;
+            font-size: 36px;
+            font-weight: bold;
+            color: #4e342e;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .title-english {
+            font-family: 'Cairo', sans-serif;
+            font-size: 20px;
+            font-style: italic;
+            color: #6d4c41;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .instructions {
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border-right: 5px solid #4caf50;
+            font-size: 18px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .question {
+            background: #fafafa;
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px solid #e0e0e0;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .question:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            border-color: #ffd54f;
+        }
+        
+        .question-number {
+            font-size: 18px;
+            font-weight: bold;
+            color: #5d4037;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .number-circle {
+            width: 30px;
+            height: 30px;
+            background: #ffd54f;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #5d4037;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.16);
+        }
+        
+        .question-text {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            color: #424242;
+        }
+        
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .option {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 12px 15px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .option:hover {
+            background: #fff8e1;
+            border-color: #ffd54f;
+        }
+        
+        .option.selected {
+            background: #e8f5e9;
+            border-color: #4caf50;
+        }
+        
+        .option-letter {
+            width: 30px;
+            height: 30px;
+            background: #5d4037;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .option.selected .option-letter {
+            background: #4caf50;
+        }
+        
+        .submit-btn {
+            display: block;
+            width: 200px;
+            margin: 30px auto;
+            padding: 15px 25px;
+            background: linear-gradient(135deg, #4caf50, #2e7d32);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+        
+        /* صفحة النتائج */
+        .results-page {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(#4caf50 0% 0%, #e0e0e0 0% 100%);
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        .score-circle-inner {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        
+        .score-percent {
+            font-size: 36px;
+            font-weight: bold;
+            color: #4caf50;
+        }
+        
+        .score-text {
+            font-size: 18px;
+            color: #757575;
+        }
+        
+        .result-details {
+            margin-top: 30px;
+            background: #f5f5f5;
+            border-radius: 15px;
+            padding: 20px;
+        }
+        
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .result-item:last-child {
+            border-bottom: none;
+        }
+        
+        .correct {
+            color: #4caf50;
+            font-weight: bold;
+        }
+        
+        .incorrect {
+            color: #f44336;
+            font-weight: bold;
+        }
+        
+        .encouragement {
+            font-size: 24px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ffecb3, #ffcc80);
+            padding: 20px;
+            border-radius: 15px;
+            color: #5d4037;
+            display: inline-block;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+            border: 3px solid #ffb74d;
+            margin-top: 20px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .restart-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #2196F3, #0D47A1);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .restart-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- صفحة الامتحان -->
+        <div id="examPage" class="page">
+            <div class="watermark">Kik_Talk 🎡</div>
+            
+            <div class="header">
+                <div class="title-arabic">هنذاكر إنجليزي مع عمر السبكي</div>
+                <div class="title-english">Let's Study English with Omar El Sobky</div>
+            </div>
+            
+            <div class="instructions">
+                📝 <strong>اختر الإجابة الصحيحة من بين الخيارات التالية:</strong>
+            </div>
+            
+            <!-- الأسئلة -->
+            <div class="question">
+                <div class="question-number">
+                    <div class="number-circle">1</div>
+                    السؤال 1️⃣
+                </div>
+                <div class="question-text">
+                    Doctors use the latest medical... to help sick people get better.
+                </div>
+                <div class="options">
+                    <div class="option" data-question="1" data-option="a">
+                        <div class="option-letter">a</div>
+                        <div class="option-text">equipment</div>
+                    </div>
+                    <div class="option" data-question="1" data-option="b">
+                        <div class="option-letter">b</div>
+                        <div class="option-text">titles</div>
+                    </div>
+                    <div class="option" data-question="1" data-option="c">
+                        <div class="option-letter">c</div>
+                        <div class="option-text">hospital</div>
+                    </div>
+                    <div class="option" data-question="1" data-option="d">
+                        <div class="option-letter">d</div>
+                        <div class="option-text">nurses</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">
+                    <div class="number-circle">2</div>
+                    السؤال 2️⃣
+                </div>
+                <div class="question-text">
+                    We must use to hold up the a tent.
+                </div>
+                <div class="options">
+                    <div class="option" data-question="2" data-option="a">
+                        <div class="option-letter">a</div>
+                        <div class="option-text">poles</div>
+                    </div>
+                    <div class="option" data-question="2" data-option="b">
+                        <div class="option-letter">b</div>
+                        <div class="option-text">flutes</div>
+                    </div>
+                    <div class="option" data-question="2" data-option="c">
+                        <div class="option-letter">c</div>
+                        <div class="option-text">pools</div>
+                    </div>
+                    <div class="option" data-question="2" data-option="d">
+                        <div class="option-letter">d</div>
+                        <div class="option-text">flats</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">
+                    <div class="number-circle">3</div>
+                    السؤال 3️⃣
+                </div>
+                <div class="question-text">
+                    You should congratulate your when he wins a match.
+                </div>
+                <div class="options">
+                    <div class="option" data-question="3" data-option="a">
+                        <div class="option-letter">a</div>
+                        <div class="option-text">spectator</div>
+                    </div>
+                    <div class="option" data-question="3" data-option="b">
+                        <div class="option-letter">b</div>
+                        <div class="option-text">opponent</div>
+                    </div>
+                    <div class="option" data-question="3" data-option="c">
+                        <div class="option-letter">c</div>
+                        <div class="option-text">inventor</div>
+                    </div>
+                    <div class="option" data-question="3" data-option="d">
+                        <div class="option-letter">d</div>
+                        <div class="option-text">sailor</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">
+                    <div class="number-circle">4</div>
+                    السؤال 4️⃣
+                </div>
+                <div class="question-text">
+                    You need strong to be good at most spots.
+                </div>
+                <div class="options">
+                    <div class="option" data-question="4" data-option="a">
+                        <div class="option-letter">a</div>
+                        <div class="option-text">physical</div>
+                    </div>
+                    <div class="option" data-question="4" data-option="b">
+                        <div class="option-letter">b</div>
+                        <div class="option-text">muscles</div>
+                    </div>
+                    <div class="option" data-question="4" data-option="c">
+                        <div class="option-letter">c</div>
+                        <div class="option-text">feelings</div>
+                    </div>
+                    <div class="option" data-question="4" data-option="d">
+                        <div class="option-letter">d</div>
+                        <div class="option-text">memory</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">
+                    <div class="number-circle">5</div>
+                    السؤال 5️⃣
+                </div>
+                <div class="question-text">
+                    look at that to know the number of students of got high marks in English through the first term.
+                </div>
+                <div class="options">
+                    <div class="option" data-question="5" data-option="a">
+                        <div class="option-letter">a</div>
+                        <div class="option-text">data</div>
+                    </div>
+                    <div class="option" data-question="5" data-option="b">
+                        <div class="option-letter">b</div>
+                        <div class="option-text">graph</div>
+                    </div>
+                    <div class="option" data-question="5" data-option="c">
+                        <div class="option-letter">c</div>
+                        <div class="option-text">picture</div>
+                    </div>
+                    <div class="option" data-question="5" data-option="d">
+                        <div class="option-letter">d</div>
+                        <div class="option-text">painting</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">
+                    <div class="number-circle">6</div>
+                    السؤال 6️⃣
+                </div>
+                <div class="question-text">
+                    She could out of the meaning of that difficult word.
+                </div>
+                <div class="options">
+                    <div class="option" data-question="6" data-option="a">
+                        <div class="option-letter">a</div>
+                        <div class="option-text">come</div>
+                    </div>
+                    <div class="option" data-question="6" data-option="b">
+                        <div class="option-letter">b</div>
+                        <div class="option-text">take</div>
+                    </div>
+                    <div class="option" data-question="6" data-option="c">
+                        <div class="option-letter">c</div>
+                        <div class="option-text">work</div>
+                    </div>
+                    <div class="option" data-question="6" data-option="d">
+                        <div class="option-letter">d</div>
+                        <div class="option-text">get</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">
+                    <div class="number-circle">7</div>
+                    السؤال 7️⃣
+                </div>
+                <div class="question-text">
+                    The help the boat to go faster when there's a wind?
+                </div>
+                <div class="options">
+                    <div class="option" data-question="7" data-option="a">
+                        <div class="option-letter">a</div>
+                        <div class="option-text">storm</div>
+                    </div>
+                    <div class="option" data-question="7" data-option="b">
+                        <div class="option-letter">b</div>
+                        <div class="option-text">papyrus</div>
+                    </div>
+                    <div class="option" data-question="7" data-option="c">
+                        <div class="option-letter">c</div>
+                        <div class="option-text">oars</div>
+                    </div>
+                    <div class="option" data-question="7" data-option="d">
+                        <div class="option-letter">d</div>
+                        <div class="option-text">sails</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">
+                    <div class="number-circle">8</div>
+                    السؤال 8️⃣
+                </div>
+                <div class="question-text">
+                    Did you have any .......... finding your way to the new school?
+                </div>
+                <div class="options">
+                    <div class="option" data-question="8" data-option="a">
+                        <div class="option-letter">a</div>
+                        <div class="option-text">tree</div>
+                    </div>
+                    <div class="option" data-question="8" data-option="b">
+                        <div class="option-letter">b</div>
+                        <div class="option-text">trip</div>
+                    </div>
+                    <div class="option" data-question="8" data-option="c">
+                        <div class="option-letter">c</div>
+                        <div class="option-text">tribe</div>
+                    </div>
+                    <div class="option" data-question="8" data-option="d">
+                        <div class="option-letter">d</div>
+                        <div class="option-text">trouble</div>
+                    </div>
+                </div>
+            </div>
+            
+            <button id="submitBtn" class="submit-btn">تسليم الإجابات</button>
+        </div>
+        
+        <!-- صفحة النتائج -->
+        <div id="resultsPage" class="page results-page">
+            <div class="watermark">Kik_Talk 🎡</div>
+            
+            <div class="header">
+                <div class="title-arabic">نتيجة الامتحان</div>
+                <div class="title-english">Exam Results</div>
+            </div>
+            
+            <div class="score-circle">
+                <div class="score-circle-inner">
+                    <div class="score-percent" id="scorePercent">0%</div>
+                    <div class="score-text">النسبة المئوية</div>
+                </div>
+            </div>
+            
+            <div class="result-details">
+                <div class="result-item">
+                    <span>عدد الأسئلة:</span>
+                    <span id="totalQuestions">8</span>
+                </div>
+                <div class="result-item">
+                    <span>الإجابات الصحيحة:</span>
+                    <span class="correct" id="correctAnswers">0</span>
+                </div>
+                <div class="result-item">
+                    <span>الإجابات الخاطئة:</span>
+                    <span class="incorrect" id="incorrectAnswers">0</span>
+                </div>
+                <div class="result-item">
+                    <span>النسبة المئوية:</span>
+                    <span class="correct" id="percentage">0%</span>
+                </div>
+            </div>
+            
+            <div class="encouragement">
+                Keep going, champ! 💪🇬🇧
+            </div>
+            
+            <button class="restart-btn" id="restartBtn">إعادة الامتحان</button>
+        </div>
+    </div>
+
+    <script>
+        // الإجابات الصحيحة
+        const correctAnswers = {
+            1: "a", // equipment
+            2: "a", // poles
+            3: "b", // opponent
+            4: "b", // muscles
+            5: "b", // graph
+            6: "c", // work
+            7: "d", // sails
+            8: "d"  // trouble
+        };
+        
+        // تخزين إجابات المستخدم
+        let userAnswers = {};
+        
+        // إضافة حدث النقر على الخيارات
+        document.querySelectorAll('.option').forEach(option => {
+            option.addEventListener('click', function() {
+                const questionNum = this.getAttribute('data-question');
+                const optionLetter = this.getAttribute('data-option');
+                
+                // إزالة التحديد من جميع خيارات هذا السؤال
+                document.querySelectorAll(`.option[data-question="${questionNum}"]`).forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                
+                // تحديد الخيار المختار
+                this.classList.add('selected');
+                
+                // حفظ إجابة المستخدم
+                userAnswers[questionNum] = optionLetter;
+            });
+        });
+        
+        // حدث النقر على زر التسليم
+        document.getElementById('submitBtn').addEventListener('click', function() {
+            // التحقق من إجابة جميع الأسئلة
+            const totalQuestions = Object.keys(correctAnswers).length;
+            let answeredQuestions = Object.keys(userAnswers).length;
+            
+            if (answeredQuestions < totalQuestions) {
+                alert(`يرجى الإجابة على جميع الأسئلة! \n\nلقد أجبت على ${answeredQuestions} من أصل ${totalQuestions} أسئلة.`);
+                return;
+            }
+            
+            // حساب النتائج
+            let correctCount = 0;
+            let resultsDetails = [];
+            
+            for (let i = 1; i <= totalQuestions; i++) {
+                if (userAnswers[i] === correctAnswers[i]) {
+                    correctCount++;
+                    resultsDetails.push({question: i, correct: true, userAnswer: userAnswers[i]});
+                } else {
+                    resultsDetails.push({question: i, correct: false, userAnswer: userAnswers[i], correctAnswer: correctAnswers[i]});
+                }
+            }
+            
+            const percentage = Math.round((correctCount / totalQuestions) * 100);
+            
+            // عرض النتائج
+            document.getElementById('correctAnswers').textContent = correctCount;
+            document.getElementById('incorrectAnswers').textContent = totalQuestions - correctCount;
+            document.getElementById('percentage').textContent = `${percentage}%`;
+            document.getElementById('scorePercent').textContent = `${percentage}%`;
+            
+            // تحديث الدائرة البيانية
+            const scoreCircle = document.querySelector('.score-circle');
+            scoreCircle.style.background = `conic-gradient(#4caf50 0% ${percentage}%, #e0e0e0 ${percentage}% 100%)`;
+            
+            // الانتقال إلى صفحة النتائج
+            document.getElementById('examPage').style.display = 'none';
+            document.getElementById('resultsPage').style.display = 'block';
+        });
+        
+        // زر إعادة الامتحان
+        document.getElementById('restartBtn').addEventListener('click', function() {
+            // إعادة تعيين الإجابات
+            userAnswers = {};
+            
+            // إزالة التحديد من جميع الخيارات
+            document.querySelectorAll('.option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            // العودة إلى صفحة الامتحان
+            document.getElementById('resultsPage').style.display = 'none';
+            document.getElementById('examPage').style.display = 'block';
+        });
+    </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
